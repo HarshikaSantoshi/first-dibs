@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Startup Radar · First Dibs</title>
+    <meta name="description" content="Recent YC startups that are hiring right now, with their live open roles. Find the companies job boards miss." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="page wide">
+      <header class="top">
+        <a class="brand" href="/">First <mark>Dibs</mark></a>
+        <nav class="nav small"><a href="/radar.html" aria-current="page">Startup Radar</a> · <a href="/">Watch companies</a></nav>
+      </header>
+
+      <h1>Startup <mark>Radar</mark></h1>
+      <p class="lede">The best startups to work at are small, new, and invisible on job sites. Find them two ways: recent Y Combinator startups that say they're hiring, and startups that just raised money (and are about to hire). Each with the roles they have open right now.</p>
+
+      <div class="toggle-row" role="tablist">
+        <button class="tab-btn" type="button" data-view="yc" aria-selected="true">YC startups hiring</button>
+        <button class="tab-btn" type="button" data-view="raised" aria-selected="false">💸 Just raised</button>
+      </div>
+      <div class="filters">
+        <input id="q" placeholder="Search: agents, fintech, robotics…" />
+        <div class="chips" id="raised-chips" hidden>
+          <button class="chip" type="button" data-round="seed" aria-pressed="false">Seed</button>
+          <button class="chip" type="button" data-round="a" aria-pressed="false">Series A</button>
+          <button class="chip" type="button" data-round="b" aria-pressed="false">Series B+</button>
+        </div>
+        <div class="chips" id="yc-chips">
+          <button class="chip" type="button" data-filter="ai" aria-pressed="true">AI</button>
+          <button class="chip" type="button" data-place="sf" aria-pressed="false">San Francisco</button>
+          <button class="chip" type="button" data-place="remote" aria-pressed="false">Remote</button>
+          <select id="batch" aria-label="YC batch"><option value="">Any batch</option></select>
+        </div>
+      </div>
+      <p id="count" class="muted small"></p>
+      <ul id="list" class="cards"></ul>
+      <button id="more" class="btn ghost" type="button" hidden>Show more</button>
+      <p class="muted small foot">YC list from <a href="https://github.com/yc-oss/api">yc-oss</a>, an open-source daily mirror of YC's public directory. "Just raised" reads funding headlines from public news feeds (Google News, TechCrunch, Crunchbase News) twice a day; Cloudflare Workers AI pulls out the company and round, so double-check details in the article. Roles come live from each startup's public Greenhouse, Lever or Ashby job board. Not affiliated with Y Combinator.</p>
+    </main>
+    <script type="module" src="/radar.js"></script>
+  </body>
+</html>

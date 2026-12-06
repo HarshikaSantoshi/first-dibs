@@ -1,0 +1,15 @@
+{
+  "name": "first-dibs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Watch company career pages and get a push notification the moment a matching role appears. Runs on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

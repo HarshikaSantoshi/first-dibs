@@ -1,0 +1,19 @@
+{
+  "name": "first-dibs",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "kv_namespaces": [
+    // Run: npx wrangler kv namespace create WATCHES   and paste the id it prints here.
+    { "binding": "WATCHES", "id": "5fb33184bb1347558b46f9d4f2be6878" }
+  ],
+  "triggers": { "crons": ["0 * * * *"] },
+  // Workers AI: reads resumes (PDF to text) and suggests role words. Model is changeable here.
+  "ai": { "binding": "AI" },
+  "vars": {
+    "AI_MODEL": "@cf/zai-org/glm-4.7-flash",
+    // News feeds read for "Just raised" (comma-separated RSS links)
+    "FUNDING_FEEDS": "https://techcrunch.com/category/venture/feed/,https://news.crunchbase.com/feed/"
+  },
+  "observability": { "enabled": true }
+}

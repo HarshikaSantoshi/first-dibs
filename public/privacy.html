@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy · First Dibs</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="top"><a class="brand" href="/">First <mark>Dibs</mark></a></header>
+      <h1 style="font-size: 2.4rem">Privacy</h1>
+      <p class="muted">Last updated December 6, 2026.</p>
+      <h2>What's stored</h2>
+      <p>For each watch: the companies, your role words and places, your ntfy topic name and/or Discord or Slack webhook link, when it was created, and the last 30 new roles it found. That's all. No name, no email, no account. It's stored in Cloudflare Workers KV.</p>
+      <h2>Your resume</h2>
+      <p>If you use "Fill this in from my resume," the file or text is sent to Cloudflare Workers AI once, to suggest role words and places. It is not saved anywhere by First Dibs, and only the suggested words end up in your watch (if you keep them).</p>
+      <h2>Who can see it</h2>
+      <p>Only someone with your private link. Treat that link, and your ntfy topic name, like a password: anyone who has the topic name can read its notifications.</p>
+      <h2>Where jobs come from</h2>
+      <p>The public job boards that Greenhouse, Lever and Ashby publish for each company. First Dibs never logs in anywhere.</p>
+      <h2>Deleting</h2>
+      <p>"Stop watching" on your private page deletes the watch immediately.</p>
+      <p><a href="/">Back to First Dibs</a> · <a href="https://github.com/HarshikaSantoshi/first-dibs/issues">Questions</a></p>
+    </main>
+  </body>
+</html>

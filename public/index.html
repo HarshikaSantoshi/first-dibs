@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>First Dibs: hear about the role before everyone else</title>
+    <meta name="description" content="Watch the career pages of companies you love. Get a push notification the moment a matching role is posted." />
+    <meta name="theme-color" content="#fbfaf6" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="top">
+        <a class="brand" href="/">First <mark>Dibs</mark></a>
+        <nav class="nav small"><a href="/radar.html">Startup Radar</a> · <a href="https://github.com/HarshikaSantoshi/first-dibs">Code</a></nav>
+      </header>
+
+      <section id="create">
+        <h1>Hear about the role <mark>before everyone else.</mark></h1>
+        <p class="lede">The best jobs at small companies get hundreds of applicants in the first few days. Pick the companies you'd love to work at, and get a ping on your phone the moment a matching role is posted.</p>
+
+        <ol class="steps">
+          <li class="step">
+            <h2><span class="n">1</span> Companies to watch</h2>
+            <form id="add-form" class="add">
+              <label for="add-input" class="sr-only">Company name or careers page link</label>
+              <input id="add-input" placeholder="Company name, or a careers page link" autocomplete="off" />
+              <button class="btn" type="submit">Add</button>
+            </form>
+            <p id="add-msg" class="msg" role="status"></p>
+            <ul id="boards" class="boards"></ul>
+            <p class="muted small">Don't know which startups to watch? <a href="/radar.html">Browse the Startup Radar</a>: recent YC startups hiring right now.</p>
+            <p class="muted small">Works with companies hiring through Greenhouse, Lever or Ashby, which covers most startups. Try:
+              <button class="link quick" type="button">Notion</button>,
+              <button class="link quick" type="button">Ramp</button>,
+              <button class="link quick" type="button">Figma</button>,
+              <button class="link quick" type="button">Linear</button>.
+            </p>
+          </li>
+
+          <li class="step">
+            <h2><span class="n">2</span> What you're looking for</h2>
+            <details class="resume" id="resume-box">
+              <summary>✨ Fill this in from my resume</summary>
+              <p class="muted small">Upload a PDF or Word file, or paste the text. Cloudflare's AI reads it once to suggest role words; it's never stored.</p>
+              <div class="row tight">
+                <label class="filebtn btn ghost small">Choose file<input id="resume-file" type="file" accept=".pdf,.docx,.txt" class="sr-only" /></label>
+                <span id="resume-name" class="muted small"></span>
+              </div>
+              <textarea id="resume-text" placeholder="…or paste your resume here"></textarea>
+              <button id="resume-go" class="btn small" type="button">Suggest my filters</button>
+              <p id="resume-msg" class="msg" role="status"></p>
+            </details>
+            <div class="grid2">
+              <label>Role words <span class="muted">(any of these)</span>
+                <input id="keywords" placeholder="engineer, AI, new grad" />
+              </label>
+              <label>Places <span class="muted">(any of these)</span>
+                <input id="places" placeholder="San Francisco, Remote" />
+              </label>
+            </div>
+            <div id="preview" class="preview" aria-live="polite"></div>
+          </li>
+
+          <li class="step">
+            <h2><span class="n">3</span> Where to ping you</h2>
+            <div class="ping">
+              <p><strong>On your phone (free, no account):</strong> install the <a href="https://ntfy.sh" target="_blank" rel="noreferrer">ntfy app</a>, tap <strong>+</strong>, and subscribe to this private topic:</p>
+              <div class="topic">
+                <code id="topic"></code>
+                <button id="copy-topic" class="btn ghost small" type="button">Copy</button>
+                <button id="test" class="btn ghost small" type="button">Send a test</button>
+              </div>
+              <p class="muted small">Anyone who knows a topic name can read it, so keep this one to yourself.</p>
+              <details>
+                <summary>Or send alerts to Discord or Slack</summary>
+                <label class="block">Webhook link for a channel you own
+                  <input id="webhook" placeholder="https://discord.com/api/webhooks/… or https://hooks.slack.com/services/…" />
+                </label>
+              </details>
+              <p id="test-msg" class="msg" role="status"></p>
+            </div>
+          </li>
+        </ol>
+
+        <button id="start" class="btn big" type="button">Start watching</button>
+        <p id="start-msg" class="msg" role="status"></p>
+        <p class="muted small">Checks every hour. No accounts. <a href="/privacy.html">Privacy</a></p>
+      </section>
+
+      <section id="manage" hidden>
+        <h1>You're on it. <mark>✋</mark></h1>
+        <p class="lede" id="manage-lede"></p>
+        <div class="saved">
+          <p><strong>Bookmark this page.</strong> It's your private link to see alerts or stop watching:</p>
+          <div class="topic"><code id="manage-link"></code><button id="copy-link" class="btn ghost small" type="button">Copy</button></div>
+        </div>
+        <h2>Recent new roles</h2>
+        <ul id="recent" class="jobs"></ul>
+        <p class="row">
+          <a class="btn ghost" href="/">Make another watch</a>
+          <button id="delete" class="btn ghost danger" type="button">Stop watching</button>
+        </p>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
