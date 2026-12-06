@@ -8,9 +8,8 @@
 
 **Watch:** pick the companies you'd love to work at, say what you're looking for ("engineer, AI, new grad" in "San Francisco, Remote"), and get a push notification on your phone the moment a matching role is posted. No account, no email, runs entirely on Cloudflare.
 
-**Try it:** <your-workers-url>
+**Try it:** https://first-dibs.harshika.workers.dev
 
-DELETE THIS LINE AND ADD A DEMO GIF
 
 ## Why
 
